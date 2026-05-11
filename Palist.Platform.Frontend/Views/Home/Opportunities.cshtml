@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Opportunities - PALIST";
+}
+
+<section class="section">
+    <div class="container">
+        <h1 data-i18n="opps.title"></h1>
+        <div class="search-filter">
+            <input id="search-input" type="search" placeholder="" aria-label="Search opportunities" data-i18n-placeholder="opps.search">
+            <select id="filter-select" aria-label="Filter opportunities" data-i18n-placeholder="opps.filter">
+                <option value="" data-i18n="opps.filter.all"></option>
+                <option data-i18n="tags.fulltime"></option>
+                <option data-i18n="tags.parttime"></option>
+                <option data-i18n="tags.internship"></option>
+                <option data-i18n="tags.remote"></option>
+                <option data-i18n="tags.training"></option>
+            </select>
+        </div>
+
+        <div id="opps-list" class="grid grid-3">
+            <article class="card opp" data-tags="Full-time On-site">
+                <h3 data-i18n="opps.1.title"></h3>
+                <p class="muted" data-i18n="opps.1.meta"></p>
+                <p data-i18n="opps.1.desc"></p>
+                <div class="card-actions">
+                    <a class="btn btn-primary" href="#" data-i18n="opps.apply"></a>
+                </div>
+            </article>
+            <article class="card opp" data-tags="Remote Part-time">
+                <h3 data-i18n="opps.2.title">UI/UX Designer</h3>
+                <p class="muted" data-i18n="opps.2.meta">Part-time – Remote</p>
+                <p data-i18n="opps.2.desc">Create intuitive interfaces and improve user journeys.</p>
+                <div class="card-actions">
+                    <a class="btn btn-primary" href="#" data-i18n="opps.apply"></a>
+                </div>
+            </article>
+            <article class="card opp" data-tags="Internship Training">
+                <h3 data-i18n="opps.3.title">DevOps Intern</h3>
+                <p class="muted" data-i18n="opps.3.meta">Internship – Gaza</p>
+                <p data-i18n="opps.3.desc">Learn cloud automation and CI/CD with mentors.</p>
+                <div class="card-actions">
+                    <a class="btn btn-primary" href="#" data-i18n="opps.apply"></a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>

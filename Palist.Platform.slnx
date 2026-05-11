@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Palist.Platform.Frontend/Palist.Platform.Frontend.csproj" />
+  <Project Path="Palist.Platform/Palist.Platform.csproj" />
+</Solution>

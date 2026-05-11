@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - PALIST</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/theme.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-wrapper">
+            <a class="logo" href="/">
+                <span class="brand-name">PALIST</span>
+            </a>
+            <nav class="site-nav">
+                <ul>
+                    <li><a href="/" data-i18n="nav.home">Home</a></li>
+                    <li><a href="/Home/About" data-i18n="nav.about">About</a></li>
+                    <li><a href="/Home/Opportunities" data-i18n="nav.opportunities">Opportunities</a></li>
+                    <li><a href="/Home/Events" data-i18n="nav.events">Events</a></li>
+                    <li><a href="/Home/Dashboard" data-i18n="nav.dashboard">Dashboard</a></li>
+                    <li><a href="/Home/Contact" data-i18n="nav.contact">Contact</a></li>
+                    <li><a href="/Membership/BecomeMember" class="btn-join">Join Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <a class="logo">
+                    <span class="sr-only" data-i18n="brand.name">PALIST</span>
+                </a>
+                <p class="muted" data-i18n="footer.tagline"></p>
+            </div>
+            <div>
+                <h4 data-i18n="footer.links.title"></h4>
+                <ul class="footer-links">
+                    <li><a href="/Home/About" data-i18n="nav.about"></a></li>
+                    <li><a href="/Home/Opportunities" data-i18n="nav.opportunities"></a></li>
+                    <li><a href="/Home/Events" data-i18n="nav.events"></a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-i18n="footer.services.title"></h4>
+                <ul class="footer-links">
+                    <li data-i18n="footer.services.jobboard"></li>
+                    <li data-i18n="footer.services.trainings"></li>
+                    <li data-i18n="footer.services.workshops"></li>
+                </ul>
+            </div>
+            <div>
+                <h4 data-i18n="footer.contact"></h4>
+                <p class="muted" data-i18n-html="footer.contact.info"></p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <small class="muted" data-i18n="footer.copyright"></small>
+        </div>
+    </footer>
+
+    <script src="~/js/theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

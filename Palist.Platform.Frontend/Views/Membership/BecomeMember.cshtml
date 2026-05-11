@@ -1,0 +1,173 @@
+@model Palist.Platform.Frontend.ViewModels.BecomeMemberViewModel
+
+@{
+    ViewData["Title"] = "Become a Member - PALIST";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h1 class="mb-0">Join PALIST</h1>
+                    <p class="mb-0 small">Become part of our growing community of professionals</p>
+                </div>
+
+                <div class="card-body p-4">
+                    @* Display success message *@
+                    @if (TempData["SuccessMessage"] is not null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <strong>Success!</strong> @TempData["SuccessMessage"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+
+                    <form asp-controller="Membership" asp-action="BecomeMember" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <!-- Full Name and Email -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FullName" class="form-label">
+                                    @Html.DisplayNameFor(m => m.FullName)
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="FullName" class="form-control" placeholder="John Doe" required />
+                                <span asp-validation-for="FullName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Email" class="form-label">
+                                    @Html.DisplayNameFor(m => m.Email)
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="Email" class="form-control" type="email" placeholder="john@example.com" required />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Phone Number and University -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="PhoneNumber" class="form-label">
+                                    @Html.DisplayNameFor(m => m.PhoneNumber)
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <input asp-for="PhoneNumber" class="form-control" type="tel" placeholder="+1 234 567 8900" required />
+                                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="University" class="form-label">@Html.DisplayNameFor(m => m.University)</label>
+                                <input asp-for="University" class="form-control" placeholder="e.g., University of Example" />
+                                <span asp-validation-for="University" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Specialization and Graduation Year -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Specialization" class="form-label">@Html.DisplayNameFor(m => m.Specialization)</label>
+                                <input asp-for="Specialization" class="form-control" placeholder="e.g., Software Engineering" />
+                                <span asp-validation-for="Specialization" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="GraduationYear" class="form-label">@Html.DisplayNameFor(m => m.GraduationYear)</label>
+                                <input asp-for="GraduationYear" class="form-control" type="number" min="1900" max="2100" placeholder="2023" />
+                                <span asp-validation-for="GraduationYear" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- Current Job Status -->
+                        <div class="mb-3">
+                            <label asp-for="CurrentJobStatus" class="form-label">@Html.DisplayNameFor(m => m.CurrentJobStatus)</label>
+                            <select asp-for="CurrentJobStatus" class="form-select">
+                                <option value="">-- Select your current job status --</option>
+                                <option value="Student">Student</option>
+                                <option value="Employed">Employed</option>
+                                <option value="Self-Employed">Self-Employed</option>
+                                <option value="Freelancer">Freelancer</option>
+                                <option value="Unemployed">Unemployed</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span asp-validation-for="CurrentJobStatus" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Motivation / Notes -->
+                        <div class="mb-3">
+                            <label asp-for="MotivationNotes" class="form-label">@Html.DisplayNameFor(m => m.MotivationNotes)</label>
+                            <textarea asp-for="MotivationNotes" class="form-control" rows="4" placeholder="Tell us about yourself, your experience, and what motivated you to join PALIST..."></textarea>
+                            <small class="form-text text-muted d-block mt-1">Maximum 1000 characters</small>
+                            <span asp-validation-for="MotivationNotes" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Disability Status -->
+                        <div class="mb-3">
+                            <label asp-for="HasDisability" class="form-label">
+                                @Html.DisplayNameFor(m => m.HasDisability)
+                                <span class="text-danger">*</span>
+                            </label>
+                            <div class="btn-group w-100" role="group">
+                                <input asp-for="HasDisability" type="radio" class="btn-check" id="disabilityYes" value="Yes" autocomplete="off" />
+                                <label class="btn btn-outline-primary" for="disabilityYes">Yes</label>
+
+                                <input asp-for="HasDisability" type="radio" class="btn-check" id="disabilityNo" value="No" autocomplete="off" />
+                                <label class="btn btn-outline-primary" for="disabilityNo">No</label>
+                            </div>
+                            <span asp-validation-for="HasDisability" class="text-danger small d-block mt-1"></span>
+                        </div>
+
+                        <!-- Disability Details (Hidden by default) -->
+                        <div class="mb-3" id="disabilityDetailsContainer" style="display: none;">
+                            <label asp-for="DisabilityDetails" class="form-label">@Html.DisplayNameFor(m => m.DisabilityDetails)</label>
+                            <textarea asp-for="DisabilityDetails" class="form-control" rows="4" placeholder="Please provide details about your disability..."></textarea>
+                            <small class="form-text text-muted d-block mt-1">Maximum 1000 characters</small>
+                            <span asp-validation-for="DisabilityDetails" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="/" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary btn-lg">Submit Application</button>
+                        </div>
+                    </form>
+
+                    <hr class="my-4">
+                    <p class="text-muted small">
+                        By submitting this form, you agree to join the PALIST community and receive updates about opportunities and events.
+                        <span class="text-danger">*</span> indicates required fields.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const yesRadio = document.getElementById('disabilityYes');
+            const noRadio = document.getElementById('disabilityNo');
+            const detailsContainer = document.getElementById('disabilityDetailsContainer');
+
+            function toggleDisabilityDetails() {
+                if (yesRadio.checked) {
+                    detailsContainer.style.display = 'block';
+                } else {
+                    detailsContainer.style.display = 'none';
+                }
+            }
+
+            yesRadio.addEventListener('change', toggleDisabilityDetails);
+            noRadio.addEventListener('change', toggleDisabilityDetails);
+
+            toggleDisabilityDetails();
+        });
+    </script>
+}
+

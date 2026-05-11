@@ -1,0 +1,6 @@
+@Palist.Platform_HostAddress = http://localhost:5207
+
+GET {{Palist.Platform_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

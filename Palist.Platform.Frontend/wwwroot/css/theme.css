@@ -1,0 +1,180 @@
+/* PALIST Design System - styles.css
+   Colors, components, layout and responsive rules
+*/
+
+:root{
+  --clr-very-light-blue: #EFF6FF;
+  --clr-light-blue: #DBEAFE;
+  --clr-primary-blue: #2563EB;
+  --clr-dark-blue: #1E3A8A;
+  --clr-navy: #111827;
+  --clr-orange: #F97316;
+  --clr-white: #FFFFFF;
+  --clr-border: #E5E7EB;
+  --clr-text: #111827;
+  --clr-muted: #6B7280;
+
+  --radius: 16px;
+  --container-max: 1200px;
+  --shadow-soft: 0 6px 18px rgba(16,24,40,0.06);
+  --shadow-card: 0 4px 12px rgba(16,24,40,0.06);
+}
+
+/* Base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color:var(--clr-text);
+  background: linear-gradient(180deg,var(--clr-very-light-blue),var(--clr-light-blue));
+  -webkit-font-smoothing:antialiased;
+}
+.container{max-width:var(--container-max);margin:0 auto;padding:0 20px}
+
+/* Header */
+.site-header{background:transparent;padding:18px 0;position:sticky;top:0;z-index:40}
+.site-header .nav-container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-inline:40px; /* logical padding for LTR/RTL */
+}
+/* Logo scoped to header (sidebar has its own .sidebar .logo) */
+.site-header .logo{display:flex;align-items:center;font-weight:700;color:var(--clr-navy);text-decoration:none;font-size:20px;padding-inline-start:8px;padding-inline-end:8px}
+.logo-dot{color:var(--clr-primary-blue)}
+.site-header .nav{display:flex;gap:18px;align-items:center}
+.site-header .nav a{color:var(--clr-navy);text-decoration:none;padding:8px 6px;border-radius:8px}
+.site-header .nav a:hover{background:var(--clr-light-blue)}
+.site-header .nav-actions{display:flex;gap:8px;align-items:center}
+.site-header .nav-actions{gap:12px}
+.nav-links{display:flex;gap:24px;align-items:center}
+.actions{display:flex;gap:12px;align-items:center}
+
+/* Centered container rules (override .container for navbar context) */
+.navbar .container{max-width:var(--container-max);margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+
+/* RTL: reverse nav-links direction */
+html[dir="rtl"] .nav-links{flex-direction:row-reverse}
+.mobile-toggle{display:none;border:0;background:transparent;font-size:22px}
+
+/* Logo image sizing */
+.site-header .logo-img{height:40px;width:auto;object-fit:contain;display:block;transform:none}
+
+/* Ensure logo content is always LTR (do not mirror in RTL) */
+.site-header .logo{direction:ltr;unicode-bidi:isolate;display:flex;align-items:center}
+
+/* Language switch */
+.lang-switch{display:inline-flex;border:1px solid var(--clr-border);border-radius:10px;overflow:hidden}
+.lang-btn{background:transparent;border:0;padding:6px 10px;font-weight:600;cursor:pointer;color:var(--clr-muted)}
+.lang-btn[aria-pressed="true"]{background:var(--clr-primary-blue);color:var(--clr-white)}
+
+/* RTL helper: when html[dir="rtl"] is set, basic mirroring */
+html[dir="rtl"]{direction:rtl}
+html[dir="rtl"] .site-header .nav-container{flex-direction:row-reverse}
+html[dir="rtl"] .split{flex-direction:row-reverse}
+html[dir="rtl"] .hero-grid{direction:rtl}
+/* Do NOT flip the logo image in RTL; keep English logo LTR */
+
+/* Logo image */
+.logo-img{height:38px;display:inline-block;vertical-align:middle}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Buttons */
+.btn{display:inline-block;padding:8px 14px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid transparent}
+.btn-primary{background:var(--clr-primary-blue);color:var(--clr-white)}
+.btn-primary:hover{background:var(--clr-dark-blue)}
+.btn-accent{background:var(--clr-orange);color:var(--clr-white)}
+.btn-secondary{background:transparent;color:var(--clr-primary-blue);border-color:var(--clr-primary-blue)}
+.btn-lg{padding:12px 20px;border-radius:12px}
+.btn-xl{padding:14px 24px;border-radius:14px}
+
+/* Hero */
+.hero{padding:72px 0}
+.small-hero{padding:48px 0;background:linear-gradient(180deg, rgba(37,99,235,0.06), transparent)}
+.hero-grid{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center}
+.hero h1{font-size:44px;margin:0 0 12px}
+.lead{color:var(--clr-muted);font-size:18px;line-height:1.6}
+.hero-ctas{margin:18px 0}
+.hero-stats{display:flex;gap:24px;margin-top:12px}
+.hero-stats div strong{display:block;font-size:20px}
+.hero-visual .visual-card{background:linear-gradient(135deg,var(--clr-primary-blue),var(--clr-dark-blue));color:white;border-radius:12px;height:300px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-soft)}
+
+/* Sections */
+.section{padding:64px 0}
+.bg-light{background:var(--clr-white)}
+.split{display:flex;gap:32px;align-items:center}
+.services-cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--clr-white);border:1px solid var(--clr-border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-card)}
+.card.small{padding:16px}
+
+.featured-opps h2{margin-bottom:20px}
+
+.grid{display:grid;gap:18px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+
+.stats .card{display:flex;flex-direction:column;align-items:flex-start;padding:28px}
+.stat strong{font-size:22px}
+
+.cta-card{display:flex;justify-content:space-between;align-items:center;padding:28px}
+
+.muted{color:var(--clr-muted)}
+
+/* Footer */
+.site-footer{background:linear-gradient(180deg,var(--clr-dark-blue),var(--clr-navy));color:var(--clr-white);padding:48px 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px}
+.footer-links{list-style:none;padding:0;margin:0}
+.footer-links li a{color:var(--clr-white);text-decoration:none}
+.footer-bottom{padding-top:16px;border-top:1px solid rgba(255,255,255,0.06);margin-top:24px;text-align:center}
+
+/* Opportunities / events */
+.search-filter{display:flex;gap:12px;margin:20px 0}
+.search-filter input, .search-filter select{padding:10px;border:1px solid var(--clr-border);border-radius:10px;width:100%}
+.opp .card-actions{margin-top:12px}
+.event .event-date{font-weight:700;color:var(--clr-primary-blue);margin-bottom:8px}
+
+/* Dashboard layout */
+.sidebar{width:240px;background:var(--clr-white);height:100vh;padding:24px;position:fixed;left:0;top:0;border-right:1px solid var(--clr-border)}
+.sidebar .logo{color:var(--clr-primary-blue)}
+.sidebar-nav{display:flex;flex-direction:column;margin-top:24px}
+.sidebar-nav a{padding:10px 12px;color:var(--clr-text);text-decoration:none;border-radius:8px}
+.sidebar-nav a.active, .sidebar-nav a:hover{background:var(--clr-light-blue)}
+.dashboard-main{margin-left:260px;padding:24px}
+.dash-header{display:flex;justify-content:space-between;align-items:center}
+
+/* Contact form */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.contact-form label{display:block;margin-bottom:12px}
+.contact-form input, .contact-form textarea{width:100%;padding:10px;border:1px solid var(--clr-border);border-radius:8px}
+.map-placeholder{height:220px;display:flex;align-items:center;justify-content:center}
+
+/* Responsive */
+@media (max-width:1000px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{order:-1}
+}
+@media (max-width:720px){
+  .site-header .nav{display:none}
+  .mobile-toggle{display:inline-block}
+  .site-header .nav.open{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:64px;background:var(--clr-white);padding:12px 16px;gap:10px}
+  .container{padding:0 16px}
+  .grid-3{grid-template-columns:1fr}
+  .split{flex-direction:column}
+  .sidebar{position:fixed;left:-320px;transition:left .25s}
+  .sidebar.open{left:0}
+  .dashboard-main{margin-left:0}
+  .contact-grid{grid-template-columns:1fr}
+}
+
+/* utility */
+.hidden{display:none}
+
+/* small helpers */
+.big{font-size:28px;font-weight:700}
+
+/* comments: this CSS uses variables and simple layout rules for quick conversion to component-based frameworks later */
